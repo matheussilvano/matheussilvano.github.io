@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
+import { t } from "../data/site-data.js";
 
 // A career line that fills with light as the page scrolls: each role lights up
 // when the line reaches it, and its stack follows. Reduced motion shows it all lit.
-export function ExperienceTimeline({ items }) {
+export function ExperienceTimeline({ items, lang = "pt" }) {
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export function ExperienceTimeline({ items }) {
           <span className="xp-node" aria-hidden="true"></span>
           <h3 className="xp-company">{e.company}</h3>
           <p className="xp-role">{e.role}</p>
-          <p className="xp-meta">{e.date}{e.current ? <span className="xp-now">atual</span> : null} · {e.place}</p>
+          <p className="xp-meta">{e.date}{e.current ? <span className="xp-now">{t(lang, "current_label")}</span> : null} · {e.place}</p>
           <ul className="xp-points">
             {e.bullets.map((b) => <li key={b}>{b}</li>)}
           </ul>
@@ -64,7 +65,7 @@ export function ExperienceTimeline({ items }) {
               ))}
             </dl>
           ) : null}
-          <ul className="xp-stack" aria-label="Tecnologias">
+          <ul className="xp-stack" aria-label={t(lang, "stack_label")}>
             {e.stack.map((name, i) => <li className="xp-chip" style={{ "--i": i }} key={name}>{name}</li>)}
           </ul>
         </li>

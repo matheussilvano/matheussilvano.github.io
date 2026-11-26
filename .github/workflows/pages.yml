@@ -26,8 +26,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run build
-        env:
-          BASE_PATH: /
+      - run: npm test
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

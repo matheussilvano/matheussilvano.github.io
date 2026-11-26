@@ -2,7 +2,8 @@ import { Fragment, useMemo, useState } from "react";
 import { ASSETS, CERT_BADGES, COURSE_SECTIONS, t } from "../../data/site-data.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { useCardTilt } from "../../hooks/use-card-tilt.js";
-import { Controls, Footer, ScrollArrow } from "../layout.jsx";
+import { Controls, Footer, PageHero, SiteNav } from "../layout.jsx";
+import { Icon } from "../icons.jsx";
 import { CourseCard } from "../cards.jsx";
 
   export function CoursesPage({ lang, setLang, dark, setDark }) {
@@ -21,18 +22,12 @@ import { CourseCard } from "../cards.jsx";
 
     return (
       <>
-        <header className="hero">
-          <Controls lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
-          <div className="hero-content">
-            <h1 className="hero-title">{t(lang, "courses_page_title")}</h1>
-            <p className="hero-subtitle">{t(lang, "courses_page_subtitle")}</p>
-            <div className="hero-buttons">
-              <a href="index.html" className="btn btn-secondary">{t(lang, "back_to_portfolio_button")}</a>
-              <a href={lang === "en" ? ASSETS.cvEn : ASSETS.cvPt} download className="btn btn-primary">{t(lang, "download_cv_button")}</a>
-            </div>
-          </div>
-          <ScrollArrow href="#courses" label={t(lang, "courses_main_title")} prompt={t(lang, "next_section_label")} />
-        </header>
+        <SiteNav lang={lang} current="courses" />
+        <Controls lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
+        <PageHero title={t(lang, "courses_page_title")} subtitle={t(lang, "courses_page_subtitle")}>
+          <a href="/trajetoria/" className="btn btn-secondary">{t(lang, "nav_career")}</a>
+          <a href={lang === "en" ? ASSETS.cvEn : ASSETS.cvPt} download className="btn btn-primary">{t(lang, "download_cv_button")}</a>
+        </PageHero>
 
         <main>
           <div className="container">
@@ -56,9 +51,9 @@ import { CourseCard } from "../cards.jsx";
                 <div className="cert-featured-grid">
                   {CERT_BADGES.map((badge) => (
                     <div className="card cert-card reveal" key={badge.title}>
-                      <div className="cert-badge-image"><img src={badge.image} alt={badge.title} /></div>
+                      <div className="cert-badge-image"><img src={badge.image} alt={`Badge ${badge.title}`} loading="lazy" /></div>
                       <div className="card-content">
-                        <h3 className="card-title">{badge.title}</h3>
+                        <h4 className="card-title">{badge.title}</h4>
                         <p><strong>{t(lang, "institution_label")}:</strong> {badge.institution}</p>
                         <p><strong>Foco:</strong> {badge.focus}</p>
                         <div className="card-actions"><a href={badge.link} target="_blank" rel="noopener" className="btn btn-primary">{t(lang, "validate_cert_button")}</a></div>
@@ -72,7 +67,7 @@ import { CourseCard } from "../cards.jsx";
 
               <div className="courses-search">
                 <label className="sr-text" htmlFor="courseSearchInput">{t(lang, "courses_search_label")}</label>
-                <div className="courses-search-box"><i className="fa fa-search" aria-hidden="true"></i><input id="courseSearchInput" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t(lang, "courses_search_placeholder")} autoComplete="off" /></div>
+                <div className="courses-search-box"><Icon name="search" /><input id="courseSearchInput" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t(lang, "courses_search_placeholder")} autoComplete="off" /></div>
                 {filtered.length === 0 ? <p className="courses-search-empty">{t(lang, "courses_search_empty")}</p> : null}
               </div>
 

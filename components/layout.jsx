@@ -1,77 +1,156 @@
 import { useEffect, useState } from "react";
 import { ASSETS, t } from "../data/site-data.js";
+import { ARTICLES } from "../data/articles.js";
+import { CONTACT, HOME_PATH, PROFILES } from "../data/site-config.js";
+import { Icon, LogoMark } from "./icons.jsx";
 
-  function getHeaderOffset() {
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const varName = isMobile ? "--header-clearance-mobile" : "--header-clearance";
-    const value = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(varName)) || 132;
-    return value + 12;
+function getHeaderOffset() {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const varName = isMobile ? "--header-clearance-mobile" : "--header-clearance";
+  const value = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(varName)) || 132;
+  return value + 12;
+}
+
+export function smoothScrollToHref(href) {
+  if (!href || !href.startsWith("#")) return;
+  const target = document.querySelector(href);
+  if (!target) return;
+
+  const top = target.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
+  window.scrollTo({ top, behavior: "smooth" });
+
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState(null, "", href);
+  } else {
+    window.location.hash = href;
   }
+}
 
-  function smoothScrollToHref(href) {
-    if (!href || !href.startsWith("#")) return;
-    const target = document.querySelector(href);
-    if (!target) return;
+const FLAGS = [
+  { lang: "pt", src: () => ASSETS.flagPt, label: "Português" },
+  { lang: "en", src: () => ASSETS.flagEn, label: "English" },
+  { lang: "es", src: () => ASSETS.flagEs, label: "Español" }
+];
 
-    const top = target.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
-    window.scrollTo({ top, behavior: "smooth" });
+// On the home page each language has its own URL, so the flags are links.
+// On the other pages they switch the interface language in place.
+export function Controls({ lang, setLang, dark, setDark, langLinks = false }) {
+  const [hidden, setHidden] = useState(false);
 
-    if (window.history && window.history.replaceState) {
-      window.history.replaceState(null, "", href);
-    } else {
-      window.location.hash = href;
-    }
-  }
+  // On phones the controls hide while scrolling down and return on scroll up.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 6) return;
+      setHidden(y > 90 && y > lastY);
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  export function Controls({ lang, setLang, dark, setDark }) {
-    const [hidden, setHidden] = useState(false);
-
-    // On phones the controls hide while scrolling down and return on scroll up.
-    useEffect(() => {
-      let lastY = window.scrollY;
-      const onScroll = () => {
-        const y = window.scrollY;
-        if (Math.abs(y - lastY) < 6) return;
-        setHidden(y > 90 && y > lastY);
-        lastY = y;
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      return () => window.removeEventListener("scroll", onScroll);
-    }, []);
-
-    return (
-      <div className={`header-controls ${hidden ? "is-hidden" : ""}`}>
-        <div className="language-selector" id="languageSelector">
-          <img src={ASSETS.flagPt} alt="Bandeira do Brasil" className={`lang-flag ${lang === "pt" ? "active" : ""}`} onClick={() => setLang("pt")} />
-          <img src={ASSETS.flagEn} alt="Bandeira Reino Unido" className={`lang-flag ${lang === "en" ? "active" : ""}`} onClick={() => setLang("en")} />
-          <img src={ASSETS.flagEs} alt="Bandeira Espanha" className={`lang-flag ${lang === "es" ? "active" : ""}`} onClick={() => setLang("es")} />
-        </div>
-        <button id="darkModeToggle" aria-label="Alternar modo escuro/claro" onClick={() => setDark((d) => !d)}>{dark ? "☀️" : "🌙"}</button>
+  return (
+    <div className={`header-controls ${hidden ? "is-hidden" : ""}`}>
+      <div className="language-selector" id="languageSelector" role="group" aria-label={t(lang, "lang_label")}>
+        {FLAGS.map((flag) => {
+          const img = <img src={flag.src()} alt="" width="28" height="28" className={`lang-flag ${lang === flag.lang ? "active" : ""}`} />;
+          return langLinks ? (
+            <a key={flag.lang} href={HOME_PATH[flag.lang]} hrefLang={flag.lang} lang={flag.lang} className="lang-option" aria-label={flag.label} aria-current={lang === flag.lang ? "page" : undefined} onClick={() => setLang(flag.lang)}>{img}</a>
+          ) : (
+            <button key={flag.lang} type="button" lang={flag.lang} className="lang-option" aria-label={flag.label} aria-pressed={lang === flag.lang} onClick={() => setLang(flag.lang)}>{img}</button>
+          );
+        })}
       </div>
-    );
-  }
+      <button id="darkModeToggle" type="button" aria-label={t(lang, "theme_toggle_label")} aria-pressed={dark} onClick={() => setDark((d) => !d)}>{dark ? "☀️" : "🌙"}</button>
+    </div>
+  );
+}
 
-  export function Footer({ lang }) {
-    return <footer className="footer"><p>{t(lang, "footer_text")}</p></footer>;
-  }
+// Main menu for the inner pages: plain links to the indexable pages.
+export function SiteNav({ lang, current }) {
+  const items = [
+    { id: "home", href: "/", label: t(lang, "nav_home") },
+    { id: "projects", href: "/projetos/", label: t(lang, "nav_projects") },
+    { id: "career", href: "/trajetoria/", label: t(lang, "nav_career") },
+    { id: "courses", href: "/cursos/", label: t(lang, "nav_courses") },
+    ...(ARTICLES.length ? [{ id: "articles", href: "/artigos/", label: t(lang, "nav_articles") }] : []),
+    { id: "contact", href: "/#contact", label: t(lang, "nav_contact") }
+  ];
+  return (
+    <nav className="top-nav" aria-label={t(lang, "menu_label")}>
+      <ul>
+        <li><a href="/" className="nav-brand" aria-label="Matheus Silvano"><LogoMark /></a></li>
+        {items.map((item) => (
+          <li key={item.id}>
+            <a href={item.href} className={current === item.id ? "active" : ""} aria-current={current === item.id ? "page" : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
-  export function ScrollArrow({ href, label, inline = false, showText = true, prompt = "" }) {
-    const textLabel = prompt ? `${prompt} ${label}` : label;
-    return (
-      <a
-        href={href}
-        className={`scroll-down-arrow ${inline ? "scroll-down-arrow-inline" : ""}`}
-        aria-label={label}
-        onClick={(event) => {
-          if (!href || !href.startsWith("#")) return;
-          event.preventDefault();
-          smoothScrollToHref(href);
-        }}
-      >
-        {showText ? <span className="scroll-text">{textLabel}</span> : null}
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
-          <path d="M11.9997 13.1714L16.9495 8.22168L18.3637 9.63589L11.9997 15.9999L5.63574 9.63589L7.04996 8.22168L11.9997 13.1714Z"></path>
-        </svg>
-      </a>
-    );
-  }
+export function SocialLinks({ className = "social-links" }) {
+  return (
+    <ul className={className}>
+      <li><a href={PROFILES.instagram} target="_blank" rel="noopener me" aria-label={`Instagram ${CONTACT.instagramHandle}`}><Icon name="instagram" /></a></li>
+      <li><a href={PROFILES.linkedin} target="_blank" rel="noopener me" aria-label="LinkedIn"><Icon name="linkedin" /></a></li>
+      <li><a href={PROFILES.github} target="_blank" rel="noopener me" aria-label={`GitHub ${CONTACT.githubHandle}`}><Icon name="github" /></a></li>
+    </ul>
+  );
+}
+
+export function Footer({ lang }) {
+  return (
+    <footer className="footer">
+      <div className="footer-inner">
+        <a href="/" className="footer-brand"><LogoMark /><span>Matheus Silvano</span></a>
+        <nav aria-label="Rodapé">
+          <ul className="footer-links">
+            <li><a href="/projetos/">{t(lang, "nav_projects")}</a></li>
+            <li><a href="/trajetoria/">{t(lang, "nav_career")}</a></li>
+            <li><a href="/cursos/">{t(lang, "nav_courses")}</a></li>
+            {ARTICLES.length ? <li><a href="/artigos/">{t(lang, "nav_articles")}</a></li> : null}
+          </ul>
+        </nav>
+        <SocialLinks />
+      </div>
+      <p>{t(lang, "footer_text")}</p>
+    </footer>
+  );
+}
+
+export function ScrollArrow({ href, label, inline = false, showText = true, prompt = "" }) {
+  const textLabel = prompt ? `${prompt} ${label}` : label;
+  return (
+    <a
+      href={href}
+      className={`scroll-down-arrow ${inline ? "scroll-down-arrow-inline" : ""}`}
+      aria-label={showText ? undefined : label}
+      onClick={(event) => {
+        if (!href || !href.startsWith("#")) return;
+        event.preventDefault();
+        smoothScrollToHref(href);
+      }}
+    >
+      {showText ? <span className="scroll-text">{textLabel}</span> : null}
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="32" height="32" aria-hidden="true">
+        <path d="M11.9997 13.1714L16.9495 8.22168L18.3637 9.63589L11.9997 15.9999L5.63574 9.63589L7.04996 8.22168L11.9997 13.1714Z"></path>
+      </svg>
+    </a>
+  );
+}
+
+// Header used by the inner pages (projects, career, courses, articles).
+export function PageHero({ title, subtitle, children }) {
+  return (
+    <header className="hero page-hero">
+      <div className="hero-content">
+        <h1 className="hero-title">{title}</h1>
+        {subtitle ? <p className="hero-subtitle">{subtitle}</p> : null}
+        {children ? <div className="hero-buttons">{children}</div> : null}
+      </div>
+    </header>
+  );
+}

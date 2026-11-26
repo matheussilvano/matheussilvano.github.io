@@ -1,8 +1,6 @@
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
-import { t } from "../data/site-data.js";
+import { t, imageSize } from "../data/site-data.js";
 
-  function getProjectActions(project) {
+  export function getProjectActions(project) {
     if (project.actions && project.actions.length) return project.actions;
     if (project.href && project.btn) {
       return [{ label: project.btn, href: project.href, primary: project.primary }];
@@ -10,97 +8,37 @@ import { t } from "../data/site-data.js";
     return [];
   }
 
-  export function ProjectDetailsModal({ lang, project, open, onClose }) {
-    useEffect(() => {
-      if (!open) return undefined;
-
-      const previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-
-      const onKeyDown = (event) => {
-        if (event.key === "Escape") onClose();
-      };
-
-      window.addEventListener("keydown", onKeyDown);
-
-      return () => {
-        document.body.style.overflow = previousOverflow;
-        window.removeEventListener("keydown", onKeyDown);
-      };
-    }, [open, onClose]);
-
-    if (!open || !project) return null;
-
+  export function ProjectCard({ lang, project, headingLevel = 3 }) {
     const actions = getProjectActions(project);
-
-    return createPortal(
-      <div className="project-modal-overlay" role="dialog" aria-modal="true" aria-label={project.title} onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
-      }}>
-        <article className="project-modal">
-          <button className="project-modal-close" type="button" onClick={onClose} aria-label={t(lang, "close_button")}>{t(lang, "close_button")}</button>
-
-          <div className="project-modal-media">
-            <img loading="lazy" src={project.image} alt={project.title} className="project-modal-image" />
-          </div>
-
-          <div className="project-modal-content">
-            <h3>{project.title}</h3>
-            <p>{project.details || project.desc}</p>
-            {project.highlights && project.highlights.length ? (
-              <ul className="project-modal-list">
-                {project.highlights.map((item) => <li key={`${project.title}-${item.slice(0, 30)}`}>{item}</li>)}
-              </ul>
-            ) : null}
-            {project.impact ? <p className="project-modal-impact">{project.impact}</p> : null}
-            {project.contrib ? <p className="project-modal-contrib">{project.contrib}</p> : null}
-            {project.stack && project.stack.length ? <div className="tech-stack">{project.stack.map((s) => <span key={`${project.title}-modal-${s}`}>{s}</span>)}</div> : null}
-
-            <div className="card-actions project-modal-actions">
-              {actions.map((action) => (
-                <a key={`${project.title}-modal-action-${action.label}`} href={action.href} target="_blank" rel="noopener" className={`btn ${action.primary ? "btn-primary" : "btn-secondary"}`}>{action.label}</a>
-              ))}
-            </div>
-          </div>
-        </article>
-      </div>,
-      document.body
-    );
-  }
-
-  export function ProjectCard({ lang, project }) {
-    const [showDetails, setShowDetails] = useState(false);
-    const actions = getProjectActions(project);
+    const Heading = `h${headingLevel}`;
+    const url = `/projetos/${project.slug}/`;
 
     return (
-      <>
-        <div className="card reveal">
-          <div className="card-image-container"><img loading="lazy" src={project.image} alt={project.title} className="card-image" /></div>
-          <div className="card-content">
-            <h3 className="card-title">{project.title}</h3>
-            <p>{project.desc}</p>
-            <p className="card-impact">{project.impact}</p>
-            <p className="card-contrib">{project.contrib}</p>
-            <div className="tech-stack">{project.stack.map((s) => <span key={`${project.title}-${s}`}>{s}</span>)}</div>
-            <div className="card-actions">
-              {actions.map((a) => (
-                <a key={`${project.title}-${a.label}`} href={a.href} target="_blank" rel="noopener" className={`btn ${a.primary ? "btn-primary" : "btn-secondary"}`}>{a.label}</a>
-              ))}
-              <button className="btn btn-secondary" type="button" onClick={() => setShowDetails(true)}>{t(lang, "view_more_button")}</button>
-            </div>
+      <article className="card reveal">
+        <div className="card-image-container"><img loading="lazy" decoding="async" src={project.image} alt={`Tela do projeto ${project.title}`} className="card-image" {...imageSize(project.image)} /></div>
+        <div className="card-content">
+          <Heading className="card-title"><a href={url} className="card-title-link">{project.title}</a></Heading>
+          <p>{project.desc}</p>
+          {project.impact ? <p className="card-impact">{project.impact}</p> : null}
+          {project.contrib ? <p className="card-contrib">{project.contrib}</p> : null}
+          <div className="tech-stack">{project.stack.map((s) => <span key={`${project.title}-${s}`}>{s}</span>)}</div>
+          <div className="card-actions">
+            {actions.map((a) => (
+              <a key={`${project.title}-${a.label}`} href={a.href} target="_blank" rel="noopener" className={`btn ${a.primary ? "btn-primary" : "btn-secondary"}`}>{a.label}</a>
+            ))}
+            <a href={url} className="btn btn-secondary">{t(lang, "project_details_button")}</a>
           </div>
         </div>
-        <ProjectDetailsModal lang={lang} project={project} open={showDetails} onClose={() => setShowDetails(false)} />
-      </>
+      </article>
     );
   }
 
   export function CourseCard({ lang, item }) {
     return (
       <div className="card reveal">
-        {item.preview ? <div className="certificate-thumb"><img src={item.preview} alt={item.title} /></div> : null}
+        {item.preview ? <div className="certificate-thumb"><img src={item.preview} alt={`Certificado: ${item.title}`} loading="lazy" decoding="async" /></div> : null}
         <div className="card-content">
-          <h3 className="card-title">{item.title}</h3>
+          <h4 className="card-title">{item.title}</h4>
           {item.star ? <span className="course-star">{t(lang, "course_star_label")}</span> : null}
           <p><strong>{t(lang, "institution_label")}:</strong> {item.institution}</p>
           <p><strong>{t(lang, "year_label")}:</strong> {item.year}</p>

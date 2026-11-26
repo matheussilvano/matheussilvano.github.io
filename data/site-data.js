@@ -1,33 +1,38 @@
+import { slugify } from "./site-config.js";
+
 const ASSETS = {
   favicon: "/assets/images/ui/favicon.png",
   assistant: "/assets/images/ui/assistant_logo.png",
-  flagPt: "/assets/images/flags/brazil-flag.png",
-  flagEn: "/assets/images/flags/uk-flag.png",
-  flagEs: "/assets/images/flags/spain-flag.png",
-  profile: "/assets/images/profile/matheus-silvano.png",
+  flagPt: "/assets/images/flags/brazil-flag.webp",
+  flagEn: "/assets/images/flags/uk-flag.webp",
+  flagEs: "/assets/images/flags/spain-flag.webp",
+  profile: "/assets/images/profile/matheus-silvano.webp",
+  profileSmall: "/assets/images/profile/matheus-silvano-480.webp",
+  logo: "/assets/brand/logo-ms.svg",
   cvPt: "/assets/docs/cv/cv_matheus_silvano_pereira.pdf",
   cvEn: "/assets/docs/cv/english_cv_matheus_silvano_pereira.pdf"
 };
 
 const TEXT = {
   pt: {
+    nav_home: "Início", nav_career: "Trajetória", nav_courses: "Cursos", nav_articles: "Artigos", contact_cta: "Fale comigo", project_details_button: "Detalhes", back_to_projects_button: "← Todos os projetos", other_projects_title: "Outros projetos", project_links_title: "Links", project_highlights_title: "Destaques", project_stack_title: "Tecnologias", career_page_title: "Trajetória profissional", career_page_subtitle: "Experiência, formação e recomendações de quem trabalhou comigo.", career_link_button: "Ver trajetória completa", education_title: "Formação", education_course: "Sistemas de Informação", education_status: "Universidade Federal de Santa Catarina (UFSC) · em andamento", education_courses_link: "Ver cursos e certificações", articles_page_title: "Artigos", articles_page_subtitle: "Textos sobre IA, produtos digitais e desenvolvimento de software.", not_found_title: "Página não encontrada", not_found_text: "O endereço que você acessou não existe ou mudou de lugar.", current_label: "atual", stack_label: "Tecnologias", rec_prev: "Recomendação anterior", rec_next: "Próxima recomendação", theme_toggle_label: "Alternar modo escuro/claro", lang_label: "Idioma", all_recommendations_title: "Recomendações", menu_label: "Navegação principal",
     rec_translated: "Texto original em português.", nav_opensource: "Open source", os_title: "Open source", os_intro: "Projetos de outras pessoas em que tenho pull requests aceitos. Esta lista se atualiza sozinha.", github_button: "Código no GitHub", nav_about: "Sobre",
     nav_tech: "Tecnologias",
     nav_projects: "Projetos",
     nav_experience: "Experiência",
     nav_recommendations: "Recomendações",
     nav_contact: "Contato",
-    hero_subtitle: "Desenvolvedor full-stack de IA",
-    hero_pitch: "Construo APIs, automações e sistemas com IA que reduzem trabalho manual, aceleram operações e geram insights aplicáveis em produção.",
-    hero_kicker: "Produtos de IA end-to-end, do front ao back",
-    hero_side_title: "Certificações em destaque",
-    hero_side_note: "Foco em produtos de IA com arquitetura robusta, velocidade de execução e impacto real.",
+    hero_subtitle: "Desenvolvedor de IA & Software",
+    hero_pitch: "Construo produtos e negócios digitais com inteligência artificial: da ideia ao produto rodando com clientes reais.",
+    hero_kicker: "IA · Software · Produtos digitais",
+    hero_side_title: "Empresas que confiaram no meu trabalho",
+    hero_side_note: "Sistemas de Informação · UFSC · Florianópolis",
     next_section_label: "Próxima seção:",
     courses_button: "Cursos & Certificações",
     download_cv_button: "Baixar Currículo",
-    about_me_title: "Sobre Mim",
-    about_me_p1: "Desenvolvedor de IA na Dígitro Tecnologia e estudante de Sistemas de Informação na UFSC. Atuo com pesquisa, desenvolvimento e avaliação de modelos de linguagem, focando em soluções que geram impacto real em produtos e clientes.",
-    about_me_p2: "Tenho experiência em Python, FastAPI, machine learning, processamento de linguagem natural e visão computacional. Gosto de unir teoria e prática, construindo APIs, automações e ferramentas que ajudam pessoas e times a trabalharem melhor.",
+    about_me_title: "Sobre",
+    about_me_p1: "Sou Matheus Silvano, desenvolvedor de IA e software em Florianópolis. Hoje desenvolvo agentes de inteligência artificial na Dígitro Tecnologia e já entreguei projetos para empresas como Fonte, Smart Pricing e AllVet.",
+    about_me_p2: "Estudo Sistemas de Informação na UFSC e contribuo com projetos open source. Meu trabalho é transformar problemas reais em produtos que funcionam: entender o negócio, desenhar a solução e colocá-la em produção.",
     tech_title: "Tecnologias",
     tech_description: "Experiência prática com APIs REST usando Python, FastAPI e Django. Domínio em versionamento com Git, integração com bancos de dados (PostgreSQL e Oracle), e conhecimento em contêineres com Docker. Familiaridade com práticas de DevOps e stacks de IA, incluindo Scikit-learn, TensorFlow, PyTorch, OpenCV, pandas, NumPy, LangChain e spaCy, aplicando técnicas de machine learning, deep learning, processamento de linguagem natural e visão computacional em projetos práticos.",
     projects_title: "Projetos",
@@ -39,7 +44,7 @@ const TEXT = {
     projects_page_title: "Projetos em Destaque",
     projects_page_subtitle: "Os 3 projetos principais com links diretos e resultados reais.",
     all_projects_page_title: "Todos os Projetos",
-    all_projects_page_subtitle: "Lista completa dos demais projetos e iniciativas.",
+    all_projects_page_subtitle: "Produtos, ferramentas e experimentos com IA e software.",
     view_all_projects_button: "Ver todos os projetos",
     back_to_projects_button: "← Voltar para destaque",
     open_projects_page_button: "Abrir página de projetos",
@@ -51,7 +56,7 @@ const TEXT = {
     recommendation_source_prefix: "Recomendação feita pelo",
     linkedin_source_label: "Ver recomendação no LinkedIn",
     contact_title: "Contato",
-    contact_subtitle: "Vamos conversar! Entre em contato comigo através dos canais abaixo.",
+    contact_subtitle: "Tem um produto, projeto ou ideia com IA? Vamos conversar.",
     contact_fab_label: "Fale comigo",
     footer_text: "© 2026 Matheus Silvano. Todos os direitos reservados.",
     courses_page_title: "Cursos & Certificações",
@@ -78,26 +83,27 @@ const TEXT = {
     radar_on_radar: "No Radar"
   },
   en: {
+    nav_home: "Home", nav_career: "Career", nav_courses: "Courses", nav_articles: "Articles", contact_cta: "Get in touch", project_details_button: "Details", back_to_projects_button: "← All projects", other_projects_title: "Other projects", project_links_title: "Links", project_highlights_title: "Highlights", project_stack_title: "Technologies", career_page_title: "Career", career_page_subtitle: "Experience, education and recommendations from people who worked with me.", career_link_button: "See full career", education_title: "Education", education_course: "Information Systems", education_status: "Federal University of Santa Catarina (UFSC) · in progress", education_courses_link: "See courses and certifications", articles_page_title: "Articles", articles_page_subtitle: "Writing about AI, digital products and software development.", not_found_title: "Page not found", not_found_text: "The address you opened does not exist or has moved.", current_label: "current", stack_label: "Technologies", rec_prev: "Previous recommendation", rec_next: "Next recommendation", theme_toggle_label: "Toggle dark/light mode", lang_label: "Language", all_recommendations_title: "Recommendations", menu_label: "Main navigation",
     rec_translated: "Translated from the original in Portuguese.", nav_opensource: "Open source", os_title: "Open source", os_intro: "Projects by other people where I have merged pull requests. This list updates itself.", github_button: "Code on GitHub", nav_about: "About", nav_tech: "Technologies", nav_projects: "Projects", nav_experience: "Experience", nav_recommendations: "Recommendations", nav_contact: "Contact",
-    hero_subtitle: "Full-stack AI Developer",
-    hero_pitch: "I build APIs, automations, and AI systems that reduce manual work, accelerate operations, and generate actionable insights in production.",
-    hero_kicker: "End-to-end AI products, from frontend to backend",
-    hero_side_title: "Highlighted certifications",
-    hero_side_note: "Focused on AI products with strong architecture, execution speed, and measurable impact.",
+    hero_subtitle: "AI & Software Developer",
+    hero_pitch: "I build digital products and businesses with artificial intelligence: from the idea to a product running with real customers.",
+    hero_kicker: "AI · Software · Digital products",
+    hero_side_title: "Companies that trusted my work",
+    hero_side_note: "Information Systems · UFSC · Florianópolis, Brazil",
     next_section_label: "Next section:",
     courses_button: "Courses & Certifications", download_cv_button: "Download CV",
-    about_me_title: "About Me",
-    about_me_p1: "AI Developer at Dígitro Tecnologia and Information Systems student at UFSC. I work with research, development, and evaluation of language models, focused on solutions that generate real impact for products and clients.",
-    about_me_p2: "I have experience with Python, FastAPI, machine learning, natural language processing, and computer vision. I like combining theory and practice by building APIs, automations, and tools that help people and teams work better.",
+    about_me_title: "About",
+    about_me_p1: "I'm Matheus Silvano, an AI and software developer based in Florianópolis, Brazil. I currently build AI agents at Dígitro Tecnologia and have delivered projects for companies such as Fonte, Smart Pricing and AllVet.",
+    about_me_p2: "I study Information Systems at UFSC and contribute to open source projects. My work is turning real problems into products that work: understanding the business, designing the solution and putting it into production.",
     tech_title: "Technologies",
     tech_description: "Hands-on experience with REST APIs using Python, FastAPI, and Django. Strong command of version control with Git, database integration (PostgreSQL and Oracle), and containerization with Docker. Familiarity with DevOps practices and AI stacks, including Scikit-learn, TensorFlow, PyTorch, OpenCV, pandas, NumPy, LangChain, and spaCy, applying machine learning, deep learning, natural language processing, and computer vision techniques in practical projects.",
     projects_title: "Projects", featured_projects_title: "Featured projects", projects_ia_title: "AI & LLMs", projects_other_title: "Other projects", projects_backend_title: "Back-end & APIs", projects_tools_title: "Tools & Extensions",
     projects_page_title: "Featured Projects", projects_page_subtitle: "Top 3 projects with direct links and real outcomes.",
-    all_projects_page_title: "All Projects", all_projects_page_subtitle: "Complete list of the remaining projects and initiatives.",
+    all_projects_page_title: "All Projects", all_projects_page_subtitle: "Products, tools and experiments with AI and software.",
     view_all_projects_button: "View all projects", back_to_projects_button: "← Back to highlights", open_projects_page_button: "Open projects page",
     view_more_button: "View more", close_button: "Close", os_view_all: "View all",
     in_dev_button: "In development — ask for details", experience_title: "Professional Experience", recommendations_title: "Recommendations", recommendation_source_prefix: "Recommendation made on", linkedin_source_label: "View recommendation on LinkedIn",
-    contact_title: "Contact", contact_subtitle: "Let's talk! Feel free to reach out through the channels below so we can discuss ideas, projects, or opportunities.", contact_fab_label: "Contact me", footer_text: "© 2026 Matheus Silvano. All rights reserved.",
+    contact_title: "Contact", contact_subtitle: "Have a product, project or idea involving AI? Let's talk.", contact_fab_label: "Contact me", footer_text: "© 2026 Matheus Silvano. All rights reserved.",
     courses_page_title: "Courses & Certifications", courses_page_subtitle: "An overview of the learning tracks that strengthen my technical foundation and support practical delivery.", back_to_portfolio_button: "← Back to portfolio",
     courses_main_title: "Training & Tracks", cert_featured_label: "AI Highlights", cert_featured_title: "Certifications", cert_featured_desc: "Verified badges in generative AI and responsible use.", validate_cert_button: "Validate certification",
     courses_intro: "Below are some of the most relevant courses I completed.", courses_search_label: "Search courses and certifications", courses_search_placeholder: "Search by course, provider or year", courses_search_empty: "No courses or certifications were found for your search.",
@@ -105,26 +111,27 @@ const TEXT = {
     radar_title: "Current Stack", radar_proficient: "Areas Where I Have Proficiency", radar_learning: "Learning Now", radar_on_radar: "On My Radar"
   },
   es: {
+    nav_home: "Inicio", nav_career: "Trayectoria", nav_courses: "Cursos", nav_articles: "Artículos", contact_cta: "Hablemos", project_details_button: "Detalles", back_to_projects_button: "← Todos los proyectos", other_projects_title: "Otros proyectos", project_links_title: "Enlaces", project_highlights_title: "Destacados", project_stack_title: "Tecnologías", career_page_title: "Trayectoria profesional", career_page_subtitle: "Experiencia, formación y recomendaciones de quienes trabajaron conmigo.", career_link_button: "Ver trayectoria completa", education_title: "Formación", education_course: "Sistemas de Información", education_status: "Universidad Federal de Santa Catarina (UFSC) · en curso", education_courses_link: "Ver cursos y certificaciones", articles_page_title: "Artículos", articles_page_subtitle: "Textos sobre IA, productos digitales y desarrollo de software.", not_found_title: "Página no encontrada", not_found_text: "La dirección que abriste no existe o cambió de lugar.", current_label: "actual", stack_label: "Tecnologías", rec_prev: "Recomendación anterior", rec_next: "Siguiente recomendación", theme_toggle_label: "Cambiar modo oscuro/claro", lang_label: "Idioma", all_recommendations_title: "Recomendaciones", menu_label: "Navegación principal",
     rec_translated: "Traducido del original en portugués.", nav_opensource: "Open source", os_title: "Open source", os_intro: "Proyectos de otras personas en los que tengo pull requests aceptados. Esta lista se actualiza sola.", github_button: "Código en GitHub", nav_about: "Sobre", nav_tech: "Tecnologías", nav_projects: "Proyectos", nav_experience: "Experiencia", nav_recommendations: "Recomendaciones", nav_contact: "Contacto",
-    hero_subtitle: "Desarrollador full-stack de IA",
-    hero_pitch: "Construyo APIs, automatizaciones y sistemas de IA que reducen trabajo manual, aceleran operaciones y generan insights aplicables en producción.",
-    hero_kicker: "Productos de IA end-to-end, del front al back",
-    hero_side_title: "Certificaciones destacadas",
-    hero_side_note: "Enfoque en productos de IA con arquitectura sólida, velocidad de ejecución e impacto real.",
+    hero_subtitle: "Desarrollador de IA y Software",
+    hero_pitch: "Construyo productos y negocios digitales con inteligencia artificial: de la idea al producto funcionando con clientes reales.",
+    hero_kicker: "IA · Software · Productos digitales",
+    hero_side_title: "Empresas que confiaron en mi trabajo",
+    hero_side_note: "Sistemas de Información · UFSC · Florianópolis, Brasil",
     next_section_label: "Siguiente sección:",
     courses_button: "Cursos y Certificaciones", download_cv_button: "Descargar CV",
     about_me_title: "Sobre mí",
-    about_me_p1: "Desarrollador de IA en Dígitro Tecnologia y estudiante de Sistemas de Información en la UFSC. Actúo en investigación, desarrollo y evaluación de modelos de lenguaje, con foco en soluciones que generan impacto real en productos y clientes.",
-    about_me_p2: "Tengo experiencia con Python, FastAPI, machine learning, procesamiento de lenguaje natural y visión por computador. Me gusta unir teoría y práctica, construyendo APIs, automatizaciones y herramientas que ayudan a personas y equipos a trabajar mejor.",
+    about_me_p1: "Soy Matheus Silvano, desarrollador de IA y software en Florianópolis, Brasil. Hoy desarrollo agentes de inteligencia artificial en Dígitro Tecnologia y he entregado proyectos para empresas como Fonte, Smart Pricing y AllVet.",
+    about_me_p2: "Estudio Sistemas de Información en la UFSC y contribuyo con proyectos open source. Mi trabajo es transformar problemas reales en productos que funcionan: entender el negocio, diseñar la solución y ponerla en producción.",
     tech_title: "Tecnologías",
     tech_description: "Experiencia práctica con APIs REST usando Python, FastAPI y Django. Dominio de versionado con Git, integración con bases de datos (PostgreSQL y Oracle), y conocimiento de contenedores con Docker. Familiaridad con prácticas de DevOps y stacks de IA, incluyendo Scikit-learn, TensorFlow, PyTorch, OpenCV, pandas, NumPy, LangChain y spaCy, aplicando técnicas de machine learning, deep learning, procesamiento de lenguaje natural y visión por computador en proyectos prácticos.",
     projects_title: "Proyectos", featured_projects_title: "Proyectos destacados", projects_ia_title: "IA & LLMs", projects_other_title: "Otros proyectos", projects_backend_title: "Back-end & APIs", projects_tools_title: "Herramientas y Extensiones",
     projects_page_title: "Proyectos Destacados", projects_page_subtitle: "Los 3 proyectos principales con enlaces directos y resultados reales.",
-    all_projects_page_title: "Todos los Proyectos", all_projects_page_subtitle: "Lista completa de los demás proyectos e iniciativas.",
+    all_projects_page_title: "Todos los Proyectos", all_projects_page_subtitle: "Productos, herramientas y experimentos con IA y software.",
     view_all_projects_button: "Ver todos los proyectos", back_to_projects_button: "← Volver a destacados", open_projects_page_button: "Abrir página de proyectos",
     view_more_button: "Ver más", close_button: "Cerrar", os_view_all: "Ver todos",
     in_dev_button: "En desarrollo — pide detalles", experience_title: "Experiencia Profesional", recommendations_title: "Recomendaciones", recommendation_source_prefix: "Recomendación hecha en", linkedin_source_label: "Ver recomendación en LinkedIn",
-    contact_title: "Contacto", contact_subtitle: "Hablemos. Contáctame por los canales de abajo para conversar sobre ideas, proyectos u oportunidades.", contact_fab_label: "Habla conmigo", footer_text: "© 2026 Matheus Silvano. Todos los derechos reservados.",
+    contact_title: "Contacto", contact_subtitle: "¿Tienes un producto, proyecto o idea con IA? Hablemos.", contact_fab_label: "Habla conmigo", footer_text: "© 2026 Matheus Silvano. Todos los derechos reservados.",
     courses_page_title: "Cursos y Certificaciones", courses_page_subtitle: "Una visión general de las rutas de estudio que fortalecen mi base técnica y respaldan entregas prácticas.", back_to_portfolio_button: "← Volver al portafolio",
     courses_main_title: "Formaciones y Rutas", cert_featured_label: "Destacados de IA", cert_featured_title: "Certificaciones", cert_featured_desc: "Insignias verificadas en IA generativa y uso responsable.", validate_cert_button: "Validar certificación",
     courses_intro: "Abajo están algunos de los cursos más relevantes que completé.", courses_search_label: "Buscar cursos y certificaciones", courses_search_placeholder: "Buscar por curso, institución o año", courses_search_empty: "No se encontraron cursos ni certificaciones para tu búsqueda.",
@@ -142,13 +149,13 @@ const TECH_ICONS = [
 
 const PROJECTS = {
   featured: [
-    { title: "Mooose", image: "/assets/images/projects/mooose.png", desc: "Open-source ENEM essay grader. Bring your own AI model (OpenRouter, Gemini, Groq, Ollama, OpenAI, Claude).", href: "https://www.mooose.com.br", btn: "Open Mooose", primary: true, github: "https://github.com/matheussilvano/mooose" },
-    { title: "Moodle MCP", image: "/assets/images/projects/moodle-mcp.png", desc: "MCP server that connects a student's own Moodle account to Claude Code, Codex and ChatGPT: deadlines, grades, attendance and submissions.", href: "https://github.com/matheussilvano/moodle-mcp", btn: "View on GitHub", primary: true, github: "https://github.com/matheussilvano/moodle-mcp" }
+    { title: "Mooose", image: "/assets/images/projects/mooose.webp", desc: "Open-source ENEM essay grader. Bring your own AI model (OpenRouter, Gemini, Groq, Ollama, OpenAI, Claude).", href: "https://www.mooose.com.br", btn: "Open Mooose", primary: true, github: "https://github.com/matheussilvano/mooose" },
+    { title: "Moodle MCP", image: "/assets/images/projects/moodle-mcp.webp", desc: "MCP server that connects a student's own Moodle account to Claude Code, Codex and ChatGPT: deadlines, grades, attendance and submissions.", href: "https://github.com/matheussilvano/moodle-mcp", btn: "View on GitHub", primary: true, github: "https://github.com/matheussilvano/moodle-mcp" }
   ],
   ai: [
     {
       title: "Moodle MCP",
-      image: "/assets/images/projects/moodle-mcp.png",
+      image: "/assets/images/projects/moodle-mcp.webp",
       desc: "Community MCP server that connects a student's own Moodle account to Claude Code, Codex and ChatGPT.",
       details: "Exposes 55 tools over stdio and Streamable HTTP: deadlines, assignments, grades, attendance, materials and announcements, using your own token and your own model. Ships as a Claude Code plugin with guided skills. Independent project, not affiliated with Moodle or any institution.",
       impact: "Open source, with CI, tests and docs for adding other institutions.",
@@ -158,7 +165,7 @@ const PROJECTS = {
     },
     {
       title: "Mooose",
-      image: "/assets/images/projects/mooose.png",
+      image: "/assets/images/projects/mooose.webp",
       desc: "Plataforma gratuita de correção de redações para o ENEM, focada em acessibilidade e impacto social.",
       details: "Permite que estudantes enviem redações em PDF, foto ou texto e recebam feedback detalhado por competência, utilizando modelos de linguagem para análise semântica e geração de comentários claros e didáticos. Inclui painel de acompanhamento, ranking de redações e integrações com ferramentas de analytics.",
       impact: "Centenas de redações corrigidas com feedback médio em menos de 1 min.",
@@ -168,7 +175,7 @@ const PROJECTS = {
     },
     {
       title: "PROMOOVE",
-      image: "/assets/images/projects/promoove.png",
+      image: "/assets/images/projects/promoove.webp",
       desc: "HRTech focada em transformar processos de seleção e gestão de talentos por meio de IA.",
       details: "A solução nasce de um problema real: recrutamentos longos, pouca visibilidade interna e dificuldade de enxergar quem as pessoas realmente são além do currículo. Analisa histórias, competências e trajetórias de forma humanizada, gerando insights que apoiam decisões mais justas e eficientes. O projeto envolve pesquisa de mercado, desenho da solução, matriz RPU e prototipação com backend em Python/FastAPI e modelos da OpenAI.",
       impact: "MVP online para avaliação rápida de candidatos com análise assistida por IA.",
@@ -178,7 +185,7 @@ const PROJECTS = {
     },
     {
       title: "Interviewly",
-      image: "/assets/images/projects/interviewly.png",
+      image: "/assets/images/projects/interviewly.webp",
       desc: "Plataforma de simulação de entrevistas com IA voltada para candidatos que desejam se preparar melhor para processos seletivos.",
       details: "Permite simulações realistas por área/vaga, com treino sob demanda e acompanhamento contínuo de evolução.",
       highlights: [
@@ -195,7 +202,7 @@ const PROJECTS = {
     },
     {
       title: "Cognita Suite",
-      image: "/assets/images/projects/cognita.png",
+      image: "/assets/images/projects/cognita.webp",
       desc: "Aplicação web feita em 24 horas, desenvolvida para a trilha de Educação do Hackathon AI Challenge da SECCOM UFSC + DOOOR.",
       details: "A suíte visa potencializar os estudos de alunos, oferecendo ferramentas inteligentes para correção de redações e consulta a materiais de estudo, tudo impulsionado por modelos de linguagem de ponta.",
       impact: "Entrega funcional em 24h de hackathon com correção inteligente de redações.",
@@ -204,7 +211,7 @@ const PROJECTS = {
     },
     {
       title: "Toxic Content Detector",
-      image: "/assets/images/projects/toxic-content-detector.png",
+      image: "/assets/images/projects/toxic-content-detector.webp",
       desc: "Projeto de ML para detecção de comentários tóxicos com modelo treinado do zero em dataset próprio, usando NLP, regressão logística e TF-IDF.",
       details: "Modelo proprietário treinado do zero; pipeline dockerizado pronto para testes online.",
       impact: "Modelo proprietário treinado do zero; pipeline dockerizado pronto para testes online.",
@@ -217,7 +224,7 @@ const PROJECTS = {
     },
     {
       title: "Sua Clínica",
-      image: "/assets/images/projects/sua-clinica.jpeg",
+      image: "/assets/images/projects/sua-clinica.webp",
       desc: "Plataforma inteligente desenvolvida no Techstars Startup Weekend Health Floripa 2025 para automatizar agendamentos e atendimentos em clínicas de saúde, reduzindo etapas operacionais e erros manuais.",
       details: "Backend em Python (FastAPI) integrado ao n8n para orquestrar fluxos automatizados, diminuindo tarefas repetitivas e aumentando a eficiência do time. Utiliza modelos da OpenAI para entender mensagens em linguagem natural — inclusive por voz — e realizar agendamentos automáticos via WhatsApp, tornando a jornada do paciente mais ágil, humanizada e orientada por dados.",
       impact: "Fluxo fim a fim entregue em 54h de hackathon com agendamento automático.",
@@ -228,7 +235,7 @@ const PROJECTS = {
   backend: [
     {
       title: "Smart Pricing",
-      image: "/assets/images/projects/smart-pricing.png",
+      image: "/assets/images/projects/smart-pricing.webp",
       desc: "Projeto freelance (não pessoal) para sistema interno que centraliza preços, ocupação e métricas de desempenho para anfitriões com portfólio de 30+ imóveis.",
       details: "Atuei como Desenvolvedor Full-Stack em um freelance na entrega da plataforma, implementando backend e frontend para tomada de decisão orientada a dados em operação real.",
       highlights: [
@@ -250,7 +257,7 @@ const PROJECTS = {
     },
     {
       title: "Real Time Face Recognizer",
-      image: "/assets/images/projects/Reconhecimento.jpg",
+      image: "/assets/images/projects/Reconhecimento.webp",
       desc: "Um sistema local de reconhecimento facial com OpenCV e LBPH.",
       details: "Ideal para projetos de visão computacional que identificam rostos em tempo real.",
       impact: "Reconhecimento em tempo real rodando localmente com baixo tempo de resposta.",
@@ -260,7 +267,7 @@ const PROJECTS = {
     },
     {
       title: "Fake Data API",
-      image: "/assets/images/projects/fake-data-api.png",
+      image: "/assets/images/projects/fake-data-api.webp",
       desc: "Uma API para gerar dados fictícios de pessoas e empresas.",
       details: "Ideal para testes com usuários anônimos.",
       impact: "Geração de milhares de registros sintéticos em poucos segundos para testes.",
@@ -272,7 +279,7 @@ const PROJECTS = {
   tools: [
     {
       title: "Removedor de Pontos do CNPJ",
-      image: "/assets/images/projects/cnpj-extension.jpeg",
+      image: "/assets/images/projects/cnpj-extension.webp",
       desc: "Extensão para Chrome que simplifica a cópia de CNPJs formatados. Hoje com mais de 300 usuários.",
       details: "Extensão leve, prática e pensada para reduzir fricção operacional em rotinas administrativas.",
       impact: "300+ usuários ativos e nota 5 estrelas na Web Store, economizando ~20s por cópia.",
@@ -297,6 +304,38 @@ PROJECTS.all = [
   ...PROJECTS.backend,
   PROJECTS.tools[0]
 ];
+
+// Every project gets a stable URL: /projetos/<slug>/
+PROJECTS.all.forEach((project) => { project.slug = slugify(project.title); });
+PROJECTS.featured.forEach((project) => { project.slug = slugify(project.title); });
+
+function getProject(slug) {
+  return PROJECTS.all.find((project) => project.slug === slug) || null;
+}
+
+// Intrinsic sizes of the local images, so the browser reserves space (no layout shift).
+const IMAGE_SIZES = {
+  "/assets/images/profile/matheus-silvano.webp": [720, 720],
+  "/assets/images/projects/cognita.webp": [1200, 587],
+  "/assets/images/projects/interviewly.webp": [1200, 585],
+  "/assets/images/projects/moodle-mcp.webp": [1200, 600],
+  "/assets/images/projects/mooose.webp": [1080, 952],
+  "/assets/images/projects/promoove.webp": [1200, 583],
+  "/assets/images/projects/Reconhecimento.webp": [640, 480],
+  "/assets/images/projects/smart-pricing.webp": [1200, 587],
+  "/assets/images/projects/sua-clinica.webp": [800, 450],
+  "/assets/images/projects/toxic-content-detector.webp": [825, 387],
+  "/assets/images/projects/cnpj-extension.webp": [1144, 216],
+  "/assets/images/projects/fake-data-api.webp": [665, 146],
+  "/assets/images/recommendations/edson-silva.webp": [200, 200],
+  "/assets/images/recommendations/junior-matos.webp": [200, 200],
+  "/assets/images/recommendations/robson-clemente.webp": [200, 200]
+};
+
+function imageSize(src) {
+  const size = IMAGE_SIZES[src];
+  return size ? { width: size[0], height: size[1] } : {};
+}
 
 const EXPERIENCE = [
   {
@@ -361,7 +400,7 @@ const RECOMMENDATIONS = [
   {
     name: "Junior Manoel de Matos",
     role: "Tech Leader no Grupo Nexxees",
-    image: "/assets/images/recommendations/junior-matos.jpeg",
+    image: "/assets/images/recommendations/junior-matos.webp",
     text: "Tive o prazer imenso de ser Tech Lead durante toda evolução do Matheus Silvano na Nexxera, desde estagiário até operador de implantação. Possui muita facilidade de aprendizagem e sempre busca soluções com agilidade. Ótimo comportamento e grande facilidade de trabalho em equipe, muito responsável com suas entregas e o mais importante: entregas com qualidade, sem retrabalho a ser realizado. Enfim, posso afirmar que o Silvano é um grande profissional e que com certeza terá um futuro brilhante pela frente.",
     i18n: {
       en: { role: "Tech Leader at Grupo Nexxees", text: "It was a great pleasure to be Tech Lead throughout Matheus Silvano's growth at Nexxera, from intern to implementation operator. He learns very easily and always looks for solutions quickly. Great attitude and a strong team player, very responsible with his deliverables and, most importantly, delivers quality work with no rework needed. In short, I can say that Silvano is a great professional and will certainly have a bright future ahead." },
@@ -372,7 +411,7 @@ const RECOMMENDATIONS = [
   {
     name: "Robson Clemente",
     role: "Gerente de Implantação no Grupo Nexxees",
-    image: "/assets/images/recommendations/robson-clemente.jpeg",
+    image: "/assets/images/recommendations/robson-clemente.webp",
     text: "Matheus Silvano, obrigado pelo período em que você esteve conosco na equipe de Implantação. Desde o seu início como jovem aprendiz até a sua efetivação, você sempre demonstrou muito respeito e comprometimento. Você é um grande profissional e tem um futuro muito promissor.",
     i18n: {
       en: { role: "Implementation Manager at Grupo Nexxees", text: "Matheus Silvano, thank you for the time you spent with us on the Implementation team. From your start as a young apprentice until you were hired full time, you always showed great respect and commitment. You are a great professional and have a very promising future." },
@@ -383,7 +422,7 @@ const RECOMMENDATIONS = [
   {
     name: "Edson Silva",
     role: "Presidente no Grupo Nexxees",
-    image: "/assets/images/recommendations/edson-silva.jpeg",
+    image: "/assets/images/recommendations/edson-silva.webp",
     text: "Matheus,\n\nPrimeiro fico muito feliz por sua trajetória até aqui.\nSegundo, por poder ter contribuído para o início de sua carreira e crescimento.\nTerceiro, por se dedicar e ajudar nosso time em seus objetivos e metas.\nE quarto, por poder afirmar que nossa empresa não só atrai, mas contribui na formação de talentos que têm potencial de voar mais alto e buscar objetivos maiores.\n\nSabemos que grandes talentos seguirão novos rumos um dia. Tentamos ao máximo retê-los, mas o mundo oferece oportunidades e não seremos nós a bloquear, mas a recomendar, torcer e aplaudir pelo seu sucesso.\n\nParabéns, siga em frente e conquiste seus sonhos.",
     i18n: {
       en: { role: "President at Grupo Nexxees", text: "Matheus,\n\nFirst, I'm very happy about your journey so far.\nSecond, for having been able to contribute to the start of your career and your growth.\nThird, for your dedication and for helping our team with its goals and targets.\nAnd fourth, for being able to say that our company not only attracts talent but also helps shape people with the potential to fly higher and chase bigger goals.\n\nWe know great talents will one day take new paths. We do our best to keep them, but the world offers opportunities and we won't be the ones to block them, but to recommend, cheer and applaud your success.\n\nCongratulations, keep going and conquer your dreams." },
@@ -492,4 +531,4 @@ function t(lang, key) {
   return (TEXT[lang] && TEXT[lang][key]) || TEXT.pt[key] || key;
 }
 
-export { ASSETS, TEXT, TECH_ICONS, PROJECTS, EXPERIENCE, RECOMMENDATIONS, CERT_BADGES, COURSE_SECTIONS, t };
+export { ASSETS, TEXT, TECH_ICONS, PROJECTS, EXPERIENCE, RECOMMENDATIONS, CERT_BADGES, COURSE_SECTIONS, t, getProject, imageSize };

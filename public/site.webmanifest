@@ -1,0 +1,14 @@
+{
+  "name": "Matheus Silvano",
+  "short_name": "Matheus Silvano",
+  "description": "Desenvolvedor de IA & Software. Construindo produtos e negócios digitais.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#070b14",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "/assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

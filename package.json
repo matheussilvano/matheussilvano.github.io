@@ -1,33 +1,36 @@
 {
   "name": "matheus-silvano",
   "version": "1.0.0",
-  "description": "Este é o código-fonte do meu portfólio pessoal, uma página da web interativa para mostrar minhas habilidades, projetos e experiência profissional.",
+  "description": "Site e portfólio de Matheus Silvano: desenvolvedor de IA & software. https://matheussilvano.tech",
   "type": "module",
   "engines": {
     "node": ">=20.19.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vite build && vite build --ssr entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "assets": "node scripts/build-assets.mjs",
+    "test": "node --test tests/*.test.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/matheussilvano/matheus-silvano.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Matheus Silvano",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/matheussilvano/matheus-silvano/issues"
   },
-  "homepage": "https://github.com/matheussilvano/matheus-silvano#readme",
+  "homepage": "https://matheussilvano.tech",
   "dependencies": {
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.0.5",
+    "sharp": "^0.35.5",
     "vite": "^8.2.1"
   }
 }
