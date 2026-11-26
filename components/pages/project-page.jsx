@@ -11,8 +11,7 @@ export function ProjectPage({ lang, setLang, dark, setDark, route }) {
 
   return (
     <>
-      <SiteNav lang={lang} current="projects" />
-      <Controls lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
+      <SiteNav lang={lang} setLang={setLang} dark={dark} setDark={setDark} current="projects" />
 
       <main className="project-page">
         <div className="container">

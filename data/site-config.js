@@ -38,8 +38,12 @@ export const PERSON = {
   ]
 };
 
-// Companies that hired Matheus for work. Shown as names only: no claims beyond that.
-export const CLIENTS = ["Fonte", "Smart Pricing", "AllVet"];
+// Companies that hired Matheus for work, shown with their logos (no claims beyond that).
+export const CLIENTS = [
+  { name: "Fonte", logo: "/assets/clients/fonte.webp", width: 314, height: 160, invertInDark: true },
+  { name: "Smart Pricing", logo: "/assets/clients/smart-pricing.webp", width: 240, height: 240 },
+  { name: "AllVet", logo: "/assets/clients/allvet.webp", width: 240, height: 240 }
+];
 
 export const LANGS = ["pt", "en", "es"];
 export const HTML_LANG = { pt: "pt-BR", en: "en", es: "es" };

@@ -1,7 +1,7 @@
 import { PROJECTS, t } from "../../data/site-data.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { useCardTilt } from "../../hooks/use-card-tilt.js";
-import { Controls, Footer, PageHero, SiteNav } from "../layout.jsx";
+import { Footer, PageHero, SiteNav } from "../layout.jsx";
 import { ProjectCard } from "../cards.jsx";
 
 // All projects on one crawlable page, grouped by area. Each card links to its own page.
@@ -15,8 +15,7 @@ export function AllProjectsPage({ lang, setLang, dark, setDark }) {
 
   return (
     <>
-      <SiteNav lang={lang} current="projects" />
-      <Controls lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
+      <SiteNav lang={lang} setLang={setLang} dark={dark} setDark={setDark} current="projects" />
       <PageHero title={t(lang, "all_projects_page_title")} subtitle={t(lang, "all_projects_page_subtitle")} />
 
       <main>

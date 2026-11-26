@@ -1,6 +1,6 @@
 import { EXPERIENCE, t } from "../../data/site-data.js";
 import { useReveal } from "../../hooks/use-reveal.js";
-import { Controls, Footer, PageHero, SiteNav } from "../layout.jsx";
+import { Footer, PageHero, SiteNav } from "../layout.jsx";
 import { ExperienceTimeline } from "../experience-timeline.jsx";
 import { RecommendationsList } from "../recommendations.jsx";
 
@@ -8,8 +8,7 @@ export function CareerPage({ lang, setLang, dark, setDark }) {
   useReveal();
   return (
     <>
-      <SiteNav lang={lang} current="career" />
-      <Controls lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
+      <SiteNav lang={lang} setLang={setLang} dark={dark} setDark={setDark} current="career" />
       <PageHero title={t(lang, "career_page_title")} subtitle={t(lang, "career_page_subtitle")} />
 
       <main>

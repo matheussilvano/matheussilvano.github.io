@@ -34,11 +34,12 @@ const FLAGS = [
 
 // On the home page each language has its own URL, so the flags are links.
 // On the other pages they switch the interface language in place.
-export function Controls({ lang, setLang, dark, setDark, langLinks = false }) {
+export function Controls({ lang, setLang, dark, setDark, langLinks = false, inline = false }) {
   const [hidden, setHidden] = useState(false);
 
   // On phones the controls hide while scrolling down and return on scroll up.
   useEffect(() => {
+    if (inline) return undefined;
     let lastY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
@@ -48,11 +49,11 @@ export function Controls({ lang, setLang, dark, setDark, langLinks = false }) {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [inline]);
 
   return (
-    <div className={`header-controls ${hidden ? "is-hidden" : ""}`}>
-      <div className="language-selector" id="languageSelector" role="group" aria-label={t(lang, "lang_label")}>
+    <div className={inline ? "header-controls inline-controls" : `header-controls ${hidden ? "is-hidden" : ""}`}>
+      <div className="language-selector" role="group" aria-label={t(lang, "lang_label")}>
         {FLAGS.map((flag) => {
           const img = <img src={flag.src()} alt="" width="28" height="28" className={`lang-flag ${lang === flag.lang ? "active" : ""}`} />;
           return langLinks ? (
@@ -62,13 +63,63 @@ export function Controls({ lang, setLang, dark, setDark, langLinks = false }) {
           );
         })}
       </div>
-      <button id="darkModeToggle" type="button" aria-label={t(lang, "theme_toggle_label")} aria-pressed={dark} onClick={() => setDark((d) => !d)}>{dark ? "☀️" : "🌙"}</button>
+      <button className="theme-toggle" type="button" aria-label={t(lang, "theme_toggle_label")} aria-pressed={dark} onClick={() => setDark((d) => !d)}>{dark ? "☀️" : "🌙"}</button>
     </div>
   );
 }
 
-// Main menu for the inner pages: plain links to the indexable pages.
-export function SiteNav({ lang, current }) {
+// Site header: logo + links on desktop; logo + menu button (opening a panel with links,
+// language and theme) on phones.
+export function NavBar({ lang, setLang, dark, setDark, langLinks = false, items, active, onNavigate, brandHref = "/", onBrand }) {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", open);
+    if (!open) return undefined;
+    const onKey = (event) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const go = (event, item) => {
+    setOpen(false);
+    if (onNavigate) onNavigate(event, item);
+  };
+
+  const links = (className) => (
+    <ul className={className}>
+      {items.map((item) => (
+        <li key={item.id}>
+          <a href={item.href} className={active === item.id ? "active" : ""} aria-current={active === item.id ? "page" : undefined} onClick={(event) => go(event, item)}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <>
+      <nav className="top-nav" aria-label={t(lang, "menu_label")}>
+        <a href={brandHref} className="nav-brand" aria-label="Matheus Silvano" onClick={(event) => { setOpen(false); if (onBrand) onBrand(event); }}><LogoMark /></a>
+        {links("nav-links")}
+        <button type="button" className={`menu-toggle ${open ? "is-open" : ""}`} aria-expanded={open} aria-controls="mobile-menu" aria-label={t(lang, open ? "menu_close" : "menu_open")} onClick={() => setOpen((o) => !o)}>
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </nav>
+      <Controls lang={lang} setLang={setLang} dark={dark} setDark={setDark} langLinks={langLinks} />
+      <div id="mobile-menu" className={`mobile-menu ${open ? "open" : ""}`} inert={open ? undefined : true}>
+        {links("mobile-menu-links")}
+        <div className="mobile-menu-footer">
+          <Controls lang={lang} setLang={setLang} dark={dark} setDark={setDark} langLinks={langLinks} inline />
+          <SocialLinks />
+        </div>
+      </div>
+      {open ? <button type="button" className="mobile-menu-backdrop" aria-label={t(lang, "menu_close")} onClick={() => setOpen(false)}></button> : null}
+    </>
+  );
+}
+
+// Header for the inner pages: plain links to the indexable pages.
+export function SiteNav({ lang, setLang, dark, setDark, current }) {
   const items = [
     { id: "home", href: "/", label: t(lang, "nav_home") },
     { id: "projects", href: "/projetos/", label: t(lang, "nav_projects") },
@@ -77,17 +128,24 @@ export function SiteNav({ lang, current }) {
     ...(ARTICLES.length ? [{ id: "articles", href: "/artigos/", label: t(lang, "nav_articles") }] : []),
     { id: "contact", href: "/#contact", label: t(lang, "nav_contact") }
   ];
+  return <NavBar lang={lang} setLang={setLang} dark={dark} setDark={setDark} items={items} active={current} />;
+}
+
+// Bar pinned to the bottom of the screen on phones, shown after the hero.
+export function MobileCtaBar({ lang }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <nav className="top-nav" aria-label={t(lang, "menu_label")}>
-      <ul>
-        <li><a href="/" className="nav-brand" aria-label="Matheus Silvano"><LogoMark /></a></li>
-        {items.map((item) => (
-          <li key={item.id}>
-            <a href={item.href} className={current === item.id ? "active" : ""} aria-current={current === item.id ? "page" : undefined}>{item.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <div className={`mobile-cta ${visible ? "visible" : ""}`} inert={visible ? undefined : true}>
+      <span>{t(lang, "cta_bar_text")}</span>
+      <a href={CONTACT.whatsapp} target="_blank" rel="noopener" className="btn btn-primary"><Icon name="whatsapp" /> WhatsApp</a>
+      <a href={PROFILES.instagram} target="_blank" rel="noopener me" className="mobile-cta-icon" aria-label="Instagram"><Icon name="instagram" /></a>
+    </div>
   );
 }
 

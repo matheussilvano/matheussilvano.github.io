@@ -2,7 +2,7 @@ import { Fragment, useMemo, useState } from "react";
 import { ASSETS, CERT_BADGES, COURSE_SECTIONS, t } from "../../data/site-data.js";
 import { useReveal } from "../../hooks/use-reveal.js";
 import { useCardTilt } from "../../hooks/use-card-tilt.js";
-import { Controls, Footer, PageHero, SiteNav } from "../layout.jsx";
+import { Footer, PageHero, SiteNav } from "../layout.jsx";
 import { Icon } from "../icons.jsx";
 import { CourseCard } from "../cards.jsx";
 
@@ -22,8 +22,7 @@ import { CourseCard } from "../cards.jsx";
 
     return (
       <>
-        <SiteNav lang={lang} current="courses" />
-        <Controls lang={lang} setLang={setLang} dark={dark} setDark={setDark} />
+        <SiteNav lang={lang} setLang={setLang} dark={dark} setDark={setDark} current="courses" />
         <PageHero title={t(lang, "courses_page_title")} subtitle={t(lang, "courses_page_subtitle")}>
           <a href="/trajetoria/" className="btn btn-secondary">{t(lang, "nav_career")}</a>
           <a href={lang === "en" ? ASSETS.cvEn : ASSETS.cvPt} download className="btn btn-primary">{t(lang, "download_cv_button")}</a>

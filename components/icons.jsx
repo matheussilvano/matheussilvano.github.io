@@ -24,12 +24,19 @@ export function Icon({ name, className = "icon", title }) {
   );
 }
 
+// The MS mark: the M follows the text colour (light/dark theme), the S and the dot use the brand gradient.
 export function LogoMark({ className = "logo-mark" }) {
   return (
-    <svg className={className} viewBox="0 0 64 64" width="36" height="36" aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="15" fill="#0f172a" />
-      <path d="M11 46V19.5L21.5 35 32 19.5V46" fill="none" stroke="#f8fafc" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M53.5 22.5C51.6 19.4 48.4 18 45.4 18 41.3 18 38.2 20.5 38.2 24.3c0 8.6 16.2 5.6 16.2 14.4 0 4.4-3.6 7.3-8.2 7.3-3.4 0-6.4-1.5-8.4-4.4" fill="none" stroke="#38bdf8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className={className} viewBox="0 0 140 82" width="56" height="33" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ms-mark-g" x1="66" y1="6" x2="134" y2="78" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#38bdf8" />
+          <stop offset="1" stopColor="#0369a1" />
+        </linearGradient>
+      </defs>
+      <path d="M6 76V8h12l17 30L52 8h12v68H52V32L35 60 18 32v44z" fill="currentColor" />
+      <path d="M118 19C113 10 103 6 92 6 78 6 70 14 70 25c0 23 46 14 46 33 0 10-9 17-22 17-12 0-21-5-26-13" fill="none" stroke="url(#ms-mark-g)" strokeWidth="12" />
+      <rect x="122" y="64" width="12" height="12" fill="url(#ms-mark-g)" />
     </svg>
   );
 }

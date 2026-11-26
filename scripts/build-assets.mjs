@@ -8,7 +8,8 @@ import sharp from "sharp";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pub = join(root, "public");
 const brand = join(pub, "assets/brand");
-const logo = readFileSync(join(brand, "logo-ms.svg"));
+const appIcon = readFileSync(join(brand, "app-icon.svg"));
+const logoLight = readFileSync(join(brand, "logo-ms-light.svg"));
 
 mkdirSync(brand, { recursive: true });
 
@@ -20,7 +21,7 @@ const icons = [
   ["icon-512.png", 512]
 ];
 for (const [name, size] of icons) {
-  await sharp(logo, { density: 1200 }).resize(size, size).png().toFile(join(brand, name));
+  await sharp(appIcon, { density: 1200 }).resize(size, size).png().toFile(join(brand, name));
 }
 
 // Social share image (1200x630)
@@ -30,7 +31,7 @@ const photo = await sharp(join(pub, "assets/images/profile/matheus-silvano.png")
   .png()
   .toBuffer();
 
-const logoInner = logo.toString().replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title[^<]*<\/title>/, "");
+const logoInner = logoLight.toString().replace(/^<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title[^<]*<\/title>/, "");
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <radialGradient id="glow" cx="0.15" cy="0.1" r="0.8">
@@ -40,7 +41,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   </defs>
   <rect width="1200" height="630" fill="#070b14"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
-  <g transform="translate(80 84) scale(1.5)">${logoInner}</g>
+  <g transform="translate(80 92) scale(1.05)">${logoInner}</g>
   <text x="80" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="62" font-weight="700" fill="#f8fafc">Matheus Silvano</text>
   <text x="80" y="356" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#38bdf8">Desenvolvedor de IA &amp; Software</text>
   <text x="80" y="404" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" fill="#bfd0e8">Construindo produtos e negócios digitais.</text>

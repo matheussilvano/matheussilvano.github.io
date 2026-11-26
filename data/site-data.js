@@ -15,6 +15,7 @@ const ASSETS = {
 
 const TEXT = {
   pt: {
+    nav_results: "Resultados", results_title: "Resultados", results_subtitle: "Números reais de projetos em produção.", see_results_button: "Ver resultados", menu_open: "Abrir menu", menu_close: "Fechar menu", whatsapp_cta: "Chamar no WhatsApp", cta_bar_text: "Vamos conversar?", see_full_career: "Ver trajetória completa",
     nav_home: "Início", nav_career: "Trajetória", nav_courses: "Cursos", nav_articles: "Artigos", contact_cta: "Fale comigo", project_details_button: "Detalhes", back_to_projects_button: "← Todos os projetos", other_projects_title: "Outros projetos", project_links_title: "Links", project_highlights_title: "Destaques", project_stack_title: "Tecnologias", career_page_title: "Trajetória profissional", career_page_subtitle: "Experiência, formação e recomendações de quem trabalhou comigo.", career_link_button: "Ver trajetória completa", education_title: "Formação", education_course: "Sistemas de Informação", education_status: "Universidade Federal de Santa Catarina (UFSC) · em andamento", education_courses_link: "Ver cursos e certificações", articles_page_title: "Artigos", articles_page_subtitle: "Textos sobre IA, produtos digitais e desenvolvimento de software.", not_found_title: "Página não encontrada", not_found_text: "O endereço que você acessou não existe ou mudou de lugar.", current_label: "atual", stack_label: "Tecnologias", rec_prev: "Recomendação anterior", rec_next: "Próxima recomendação", theme_toggle_label: "Alternar modo escuro/claro", lang_label: "Idioma", all_recommendations_title: "Recomendações", menu_label: "Navegação principal",
     rec_translated: "Texto original em português.", nav_opensource: "Open source", os_title: "Open source", os_intro: "Projetos de outras pessoas em que tenho pull requests aceitos. Esta lista se atualiza sozinha.", github_button: "Código no GitHub", nav_about: "Sobre",
     nav_tech: "Tecnologias",
@@ -23,7 +24,7 @@ const TEXT = {
     nav_recommendations: "Recomendações",
     nav_contact: "Contato",
     hero_subtitle: "Desenvolvedor de IA & Software",
-    hero_pitch: "Construo produtos e negócios digitais com inteligência artificial: da ideia ao produto rodando com clientes reais.",
+    hero_pitch: "Construo produtos e negócios digitais com IA que cortam tempo e custo: custo de IA 83% menor, entregas 2 dias mais rápidas e respostas até 65x mais rápidas.",
     hero_kicker: "IA · Software · Produtos digitais",
     hero_side_title: "Empresas que confiaram no meu trabalho",
     hero_side_note: "Sistemas de Informação · UFSC · Florianópolis",
@@ -83,10 +84,11 @@ const TEXT = {
     radar_on_radar: "No Radar"
   },
   en: {
+    nav_results: "Results", results_title: "Results", results_subtitle: "Real numbers from projects in production.", see_results_button: "See results", menu_open: "Open menu", menu_close: "Close menu", whatsapp_cta: "Message on WhatsApp", cta_bar_text: "Let's talk?", see_full_career: "See full career",
     nav_home: "Home", nav_career: "Career", nav_courses: "Courses", nav_articles: "Articles", contact_cta: "Get in touch", project_details_button: "Details", back_to_projects_button: "← All projects", other_projects_title: "Other projects", project_links_title: "Links", project_highlights_title: "Highlights", project_stack_title: "Technologies", career_page_title: "Career", career_page_subtitle: "Experience, education and recommendations from people who worked with me.", career_link_button: "See full career", education_title: "Education", education_course: "Information Systems", education_status: "Federal University of Santa Catarina (UFSC) · in progress", education_courses_link: "See courses and certifications", articles_page_title: "Articles", articles_page_subtitle: "Writing about AI, digital products and software development.", not_found_title: "Page not found", not_found_text: "The address you opened does not exist or has moved.", current_label: "current", stack_label: "Technologies", rec_prev: "Previous recommendation", rec_next: "Next recommendation", theme_toggle_label: "Toggle dark/light mode", lang_label: "Language", all_recommendations_title: "Recommendations", menu_label: "Main navigation",
     rec_translated: "Translated from the original in Portuguese.", nav_opensource: "Open source", os_title: "Open source", os_intro: "Projects by other people where I have merged pull requests. This list updates itself.", github_button: "Code on GitHub", nav_about: "About", nav_tech: "Technologies", nav_projects: "Projects", nav_experience: "Experience", nav_recommendations: "Recommendations", nav_contact: "Contact",
     hero_subtitle: "AI & Software Developer",
-    hero_pitch: "I build digital products and businesses with artificial intelligence: from the idea to a product running with real customers.",
+    hero_pitch: "I build digital products and businesses with AI that cut time and cost: 83% lower AI cost, deliveries 2 days faster and responses up to 65x faster.",
     hero_kicker: "AI · Software · Digital products",
     hero_side_title: "Companies that trusted my work",
     hero_side_note: "Information Systems · UFSC · Florianópolis, Brazil",
@@ -111,10 +113,11 @@ const TEXT = {
     radar_title: "Current Stack", radar_proficient: "Areas Where I Have Proficiency", radar_learning: "Learning Now", radar_on_radar: "On My Radar"
   },
   es: {
+    nav_results: "Resultados", results_title: "Resultados", results_subtitle: "Números reales de proyectos en producción.", see_results_button: "Ver resultados", menu_open: "Abrir menú", menu_close: "Cerrar menú", whatsapp_cta: "Escribir por WhatsApp", cta_bar_text: "¿Hablamos?", see_full_career: "Ver trayectoria completa",
     nav_home: "Inicio", nav_career: "Trayectoria", nav_courses: "Cursos", nav_articles: "Artículos", contact_cta: "Hablemos", project_details_button: "Detalles", back_to_projects_button: "← Todos los proyectos", other_projects_title: "Otros proyectos", project_links_title: "Enlaces", project_highlights_title: "Destacados", project_stack_title: "Tecnologías", career_page_title: "Trayectoria profesional", career_page_subtitle: "Experiencia, formación y recomendaciones de quienes trabajaron conmigo.", career_link_button: "Ver trayectoria completa", education_title: "Formación", education_course: "Sistemas de Información", education_status: "Universidad Federal de Santa Catarina (UFSC) · en curso", education_courses_link: "Ver cursos y certificaciones", articles_page_title: "Artículos", articles_page_subtitle: "Textos sobre IA, productos digitales y desarrollo de software.", not_found_title: "Página no encontrada", not_found_text: "La dirección que abriste no existe o cambió de lugar.", current_label: "actual", stack_label: "Tecnologías", rec_prev: "Recomendación anterior", rec_next: "Siguiente recomendación", theme_toggle_label: "Cambiar modo oscuro/claro", lang_label: "Idioma", all_recommendations_title: "Recomendaciones", menu_label: "Navegación principal",
     rec_translated: "Traducido del original en portugués.", nav_opensource: "Open source", os_title: "Open source", os_intro: "Proyectos de otras personas en los que tengo pull requests aceptados. Esta lista se actualiza sola.", github_button: "Código en GitHub", nav_about: "Sobre", nav_tech: "Tecnologías", nav_projects: "Proyectos", nav_experience: "Experiencia", nav_recommendations: "Recomendaciones", nav_contact: "Contacto",
     hero_subtitle: "Desarrollador de IA y Software",
-    hero_pitch: "Construyo productos y negocios digitales con inteligencia artificial: de la idea al producto funcionando con clientes reales.",
+    hero_pitch: "Construyo productos y negocios digitales con IA que reducen tiempo y costo: costo de IA 83% menor, entregas 2 días más rápidas y respuestas hasta 65x más rápidas.",
     hero_kicker: "IA · Software · Productos digitales",
     hero_side_title: "Empresas que confiaron en mi trabajo",
     hero_side_note: "Sistemas de Información · UFSC · Florianópolis, Brasil",
@@ -337,6 +340,17 @@ function imageSize(src) {
   return size ? { width: size[0], height: size[1] } : {};
 }
 
+// Measured outcomes, all taken from the experience and project data below.
+const RESULTS = [
+  { value: "-83%", source: "Dígitro", label: { pt: "de custo com IA usando prompt caching", en: "AI cost with prompt caching", es: "de costo de IA con prompt caching" } },
+  { value: "~2 dias", valueI18n: { en: "~2 days", es: "~2 días" }, source: "Dígitro", label: { pt: "a menos para entregar URAs, com um assistente de código", en: "less to deliver IVR flows, with a code assistant", es: "menos para entregar IVRs, con un asistente de código" } },
+  { value: "262 → 4 ms", source: "Dígitro", label: { pt: "na listagem de conversas (65x mais rápido)", en: "to list conversations (65x faster)", es: "en el listado de conversaciones (65x más rápido)" } },
+  { value: "3,2x", valueI18n: { en: "3.2x", es: "3,2x" }, source: "Dígitro", label: { pt: "mais rápido com modelo local de 2B (4,5 s contra 14,4 s)", en: "faster with a local 2B model (4.5 s vs 14.4 s)", es: "más rápido con modelo local de 2B (4,5 s contra 14,4 s)" } },
+  { value: "30+", source: "Smart Pricing", label: { pt: "imóveis por portfólio com preço ajustado automaticamente", en: "properties per portfolio with automatic pricing", es: "inmuebles por portafolio con precio ajustado automáticamente" } },
+  { value: "300+", source: "Chrome Web Store", label: { pt: "usuários na extensão de CNPJ, ~20 s poupados por uso", en: "users of the CNPJ extension, ~20 s saved per use", es: "usuarios de la extensión de CNPJ, ~20 s ahorrados por uso" } },
+  { value: "503 → 117 kB", source: "Dígitro", label: { pt: "de JavaScript inicial (-77%)", en: "of initial JavaScript (-77%)", es: "de JavaScript inicial (-77%)" } }
+];
+
 const EXPERIENCE = [
   {
     company: "Dígitro Tecnologia",
@@ -531,4 +545,4 @@ function t(lang, key) {
   return (TEXT[lang] && TEXT[lang][key]) || TEXT.pt[key] || key;
 }
 
-export { ASSETS, TEXT, TECH_ICONS, PROJECTS, EXPERIENCE, RECOMMENDATIONS, CERT_BADGES, COURSE_SECTIONS, t, getProject, imageSize };
+export { RESULTS, ASSETS, TEXT, TECH_ICONS, PROJECTS, EXPERIENCE, RECOMMENDATIONS, CERT_BADGES, COURSE_SECTIONS, t, getProject, imageSize };

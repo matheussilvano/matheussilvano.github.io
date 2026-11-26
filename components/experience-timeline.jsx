@@ -3,7 +3,8 @@ import { t } from "../data/site-data.js";
 
 // A career line that fills with light as the page scrolls: each role lights up
 // when the line reaches it, and its stack follows. Reduced motion shows it all lit.
-export function ExperienceTimeline({ items, lang = "pt" }) {
+// `compact` (home page) shows the two main points of each role; the career page shows all.
+export function ExperienceTimeline({ items, lang = "pt", compact = false }) {
   const rootRef = useRef(null);
 
   useEffect(() => {
@@ -45,7 +46,7 @@ export function ExperienceTimeline({ items, lang = "pt" }) {
   }, [items]);
 
   return (
-    <ol className="xp" ref={rootRef}>
+    <ol className={compact ? "xp xp-compact" : "xp"} ref={rootRef}>
       {items.map((e) => (
         <li className={e.current ? "xp-item current" : "xp-item"} key={`${e.company}-${e.date}`}>
           <span className="xp-node" aria-hidden="true"></span>
@@ -53,7 +54,7 @@ export function ExperienceTimeline({ items, lang = "pt" }) {
           <p className="xp-role">{e.role}</p>
           <p className="xp-meta">{e.date}{e.current ? <span className="xp-now">{t(lang, "current_label")}</span> : null} · {e.place}</p>
           <ul className="xp-points">
-            {e.bullets.map((b) => <li key={b}>{b}</li>)}
+            {(compact ? e.bullets.slice(0, 2) : e.bullets).map((b) => <li key={b}>{b}</li>)}
           </ul>
           {e.metrics && e.metrics.length ? (
             <dl className="xp-metrics">
