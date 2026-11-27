@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { ASSETS, t } from "../data/site-data.js";
 import { ARTICLES } from "../data/articles.js";
 import { CONTACT, HOME_PATH, PROFILES } from "../data/site-config.js";
-import { Icon, LogoMark } from "./icons.jsx";
+import { Icon, LogoFull, LogoMark } from "./icons.jsx";
 
 function getHeaderOffset() {
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
@@ -163,7 +163,7 @@ export function Footer({ lang }) {
   return (
     <footer className="footer">
       <div className="footer-inner">
-        <a href="/" className="footer-brand"><LogoMark /><span>Matheus Silvano</span></a>
+        <a href="/" className="footer-brand" aria-label="Matheus Silvano"><LogoFull /></a>
         <nav aria-label="Rodapé">
           <ul className="footer-links">
             <li><a href="/projetos/">{t(lang, "nav_projects")}</a></li>

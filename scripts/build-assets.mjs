@@ -41,7 +41,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   </defs>
   <rect width="1200" height="630" fill="#070b14"/>
   <rect width="1200" height="630" fill="url(#glow)"/>
-  <g transform="translate(80 92) scale(1.05)">${logoInner}</g>
+  <g transform="translate(71 81) scale(0.75)">${logoInner}</g>
   <text x="80" y="300" font-family="DejaVu Sans, Arial, sans-serif" font-size="62" font-weight="700" fill="#f8fafc">Matheus Silvano</text>
   <text x="80" y="356" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" font-weight="700" fill="#38bdf8">Desenvolvedor de IA &amp; Software</text>
   <text x="80" y="404" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" fill="#bfd0e8">Construindo produtos e negócios digitais.</text>

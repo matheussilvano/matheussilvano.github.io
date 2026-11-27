@@ -2073,11 +2073,13 @@ body.chat-fullscreen-open {
 .btn .icon { margin-right: 0.45rem; }
 
 .logo-mark {
-  width: 56px;
-  height: 33px;
+  width: 62px;
+  height: 30px;
   display: block;
   color: var(--ink);
 }
+
+.logo-full { display: block; height: 44px; width: auto; color: var(--ink); }
 
 .top-nav a.nav-brand {
   padding: 0.2rem;
